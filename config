@@ -1,0 +1,112 @@
+/* Config file for Waybar.
+@author Cosmo_Bugaenhagen
+@since 3/2/26
+
+Adapted from an existing script found on GitHub and modified to suit my purposes.
+
+*/
+
+{
+  "layer": "top",
+  "position": "top",
+  "reload_style_on_change": true,
+  "modules-left": ["network","group/expand"],
+  "modules-center": ["hyprland/workspaces"],
+  "modules-right": ["battery","clock", "tray"],
+
+  "hyprland/workspaces": {
+
+    "format": "{icon}",
+    "format-icons": {
+
+            "1": "",
+            "2": "",
+            "3": "",
+		        "4": "󱋊",
+		        "5": ""
+    },
+
+    "persistent-workspaces": {
+    
+      "*": [1,2,3,4,5]
+    }
+  },
+
+    "clock": {
+      
+      "format": "{:%I:%M:%S %p %m/%d/%y}",
+      "interval": 1,
+      "tooltip-format": "<tt>{calendar}</tt>",
+      "calendar": {
+        
+        "format": {
+          
+          "today": "<span color='#f6786a'><b>{}</b></span>"
+        }
+      }
+    },
+
+    "network": {
+      
+      "format-wifi": "",
+      "format-ethernet":"",
+      "format-disconnected": "",
+      "tooltip-format-disconnected": "Error",
+      "tooltip-format-wifi": "{essid} ({signalStrength}%) ",
+      "tooltip-format-ethernet": "{ifname} 🖧 "
+
+    },
+
+    "group/expand": {
+
+      "orientation": "horizontal",
+      "drawer": {
+        
+        "transition-duration": 600,
+        "transition-to-right": true,
+        "click-to-reveal": true
+      },
+
+      "modules": ["custom/expand", "cpu", "memory", "temperature"]
+    },
+
+    "custom/expand": {
+
+      "format": ">",
+      "tooltip": false
+    },
+
+    "cpu": {
+      
+      "format": "󰻠",
+      "tooltip": true      
+    },
+
+    
+    "memory": {
+      
+      "format": ""
+    },
+        
+    "temperature": {
+      
+      "critical-threshold": 80,
+      "format": ""
+    },
+
+    "tray": {
+            
+      "icon-size": 14,
+      "spacing": 10
+    },
+
+    "battery": {
+    
+      "critical-threshold": 20,
+      "format-discharging": "󰁹 {capacity}%",
+      "format-charging": "󰂄 {capacity}%",
+      "format-critical": "󰂃 {capacity}%",
+      "tooltip": false
+    }
+  
+}

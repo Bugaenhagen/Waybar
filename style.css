@@ -1,0 +1,163 @@
+/* ================================================
+   Waybar Stylesheet
+   @author Cosmo_Bugaenhagen
+   @palette Peach/Pink (#79784)
+   ================================================ */
+
+/* --- Color Palette --- */
+@define-color background  #1c1817;
+@define-color surface     #2a2321;
+@define-color overlay     #3a2f2b;
+
+@define-color primary     #f6786a;
+@define-color secondary   #f99965;
+@define-color highlight   #fbd3d3;
+@define-color accent      #f09678;
+@define-color muted       #f2b7ac;
+
+@define-color text        #f4ded7;
+@define-color text_muted  #d9b6ab;
+
+/* --- Base --- */
+* {
+    font-size: 30px;
+    font-family: "GoMono Nerd Font Propo";
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: transparent;
+}
+
+/* --- Pills --- */
+.modules-left {
+    margin: 10px 0 5px 10px;
+    padding: 7px;
+    border-radius: 10px;
+    background: alpha(@surface, 0.85);
+}
+
+.modules-center {
+    margin: 10px 0 5px 0;
+    padding: 7px;
+    border-radius: 10px;
+    background: alpha(@surface, 0.85);
+}
+
+.modules-right {
+    margin: 10px 10px 5px 0;
+    padding: 7px;
+    border-radius: 10px;
+    background: alpha(@surface, 0.85);
+}
+
+/* --- Clock --- */
+#clock {
+    padding: 0 5px;
+    color: @primary;
+    transition: color 0.3s ease;
+}
+
+#clock:hover {
+    color: @secondary;
+}
+
+/* --- Network --- */
+#network {
+    padding: 0 5px;
+    color: @primary;
+    transition: color 0.3s ease;
+}
+
+#network:hover {
+    color: @secondary;
+}
+
+#network.disconnected {
+    color: @muted;
+}
+
+/* --- System Modules --- */
+#cpu,
+#memory,
+#temperature {
+    padding: 0 5px;
+    color: @text;
+    transition: color 0.3s ease;
+}
+
+#cpu:hover,
+#memory:hover,
+#temperature:hover {
+    color: @secondary;
+}
+
+#temperature.critical {
+    color: @primary;
+}
+
+/* --- Workspaces --- */
+#workspaces {
+    padding: 0 5px;
+}
+
+#workspaces button {
+    all: unset;
+    padding: 0 5px;
+    color: @text_muted;
+    transition: color 0.3s ease;
+}
+
+#workspaces button:hover {
+    color: @highlight;
+}
+
+#workspaces button.active {
+    color: @primary;
+}
+
+#workspaces button.empty {
+    color: @overlay;
+}
+
+#workspaces button.empty:hover {
+    color: @text_muted;
+}
+
+/* --- Battery --- */
+#battery {
+    padding: 0 5px;
+    color: @text;
+    transition: color 0.3s ease;
+}
+
+#battery:hover {
+    color: @secondary;
+}
+
+#battery.charging {
+    color: @accent;
+}
+
+#battery.critical:not(.charging) {
+    color: @primary;
+}
+
+/* --- Tray --- */
+#tray {
+    padding: 0 5px;
+    transition: color 0.3s ease;
+}
+
+/* --- Tooltip --- */
+tooltip {
+    background: alpha(@surface, 0.95);
+    border: 1px solid @overlay;
+    border-radius: 6px;
+    padding: 6px 8px;
+}
+
+tooltip label {
+    color: @muted;
+}
